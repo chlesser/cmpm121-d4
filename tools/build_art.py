@@ -90,7 +90,11 @@ def srgb(hex_code):
 def make_materials():
     """One material per voxel character. Runs after reset_scene(), which would erase them."""
     PALETTE.update({
-        "#": pbr_material("Scales", "#2f9e5b", metallic=0.2, roughness=0.45),
+        "#": pbr_material("Gold Scales", "#e0a83c", metallic=0.6, roughness=0.35),
+        "f": pbr_material("Fur", "#ff8c1a", roughness=0.95),
+        "W": pbr_material("Fluff", "#f5eee4", roughness=0.95),
+        "r": pbr_material("Lacquer", "#c92a2a", roughness=0.45),
+        "h": pbr_material("Horn", "#e8e0cf", roughness=0.55),
         "*": pbr_material("Gold", "#f2bf3a", metallic=1.0, roughness=0.3),
         "e": pbr_material("Eye", "#ffb22e", emission="#ffa21a", strength=4.0),
         "o": pbr_material("Ember", "#ff6a1a", emission="#ff4a08", strength=3.0),
@@ -125,53 +129,93 @@ def voxels(bm, layers, below_ground=0):
 
 
 def build_head(bm):
+    """Lion-dance head: a red mouth with white fluff at its corners, red-rimmed
+    white circles on the face, an orange fur crown, and the mane wrapping the
+    back of the skull. The neck opening is the back edge (DOWN) at ground
+    level: 2 voxels wide, 1 tall, like every joint."""
     voxels(bm, ["""
-        .##.
-        ####
-        ####
-        .##.
-        """, """
-        ....
-        e##e
-        .##.
+        WrrW
+        f##f
+        f##f
         .##.
         """, """
-        ....
-        ....
-        *..*
+        r##r
+        f##f
+        f##f
+        f##f
+        """, """
+        WrrW
+        f##f
+        f##f
+        f##f
+        """, """
+        .WW.
+        f..f
+        .ff.
         ....
         """])
 
 
 def build_straight(bm):
+    """Gold sequin body in a fur jacket: orange fur wraps the segment, with
+    white fluff trim zigzagging along the top. Joins UP and DOWN."""
     voxels(bm, ["""
         .##.
         .##.
         .##.
         .##.
         """, """
-        ....
-        .*..
-        ....
-        .*..
+        .ff.
+        .ff.
+        .ff.
+        .ff.
+        """, """
+        .W..
+        ..W.
+        .W..
+        ..W.
         """])
 
 
 def build_turn(bm):
+    """The body bending from its back edge to its right side, fur wrapping the
+    outer corner with a fluff trim at its peak; openings DOWN and RIGHT."""
     voxels(bm, ["""
         ....
         .###
         .###
         .##.
+        """, """
+        ....
+        ..ff
+        ..ff
+        ....
+        """, """
+        ....
+        ..W.
+        ...W
+        ....
         """])
 
 
 def build_tail(bm):
+    """The costume's tail: gold tapering to a single glowing ember at the tip,
+    fur flowing over the joint. Joins the body at the front (UP)."""
     voxels(bm, ["""
         .##.
         .##.
         ..#.
         ..o.
+        """, """
+        .ff.
+        ..*.
+        ..*.
+        ..o.
+        """, """
+        ....
+        ..*.
+        ..W.
+        ..*.
         """])
 
 
