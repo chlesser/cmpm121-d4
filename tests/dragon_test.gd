@@ -1,5 +1,6 @@
 extends "res://tests/test_case.gd"
 
+
 func test_moves_one_cell_per_tick() -> void:
 	var dragon := Dragon.new(Vector2i(10, 10), 3)
 	dragon.tick()
