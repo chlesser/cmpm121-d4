@@ -1,9 +1,39 @@
-# D4 dev starter (proof of concept)
+# Dragon's Feast
 
-A voxel dragon on a grid, snake rules: Godot and Blender, driven from text, with
-the same task habits as D3. The dragon moves and turns; food, growth, and
-collisions are yours to add, in `core/session.gd`.
+A chinese inspired twist on the classic Snake game. Guide a growing dragon across the grid, feast on food, and avoid obstacles without crashing into yourself or the environment. Each level brings a new layout and a new challenge. How long can you survive?
 
+[Play Dragon's Feast](https://blackscreen.app)
+
+![Dragon's Feast gameplay screenshot](docs/dragonfeast.png)
+
+## How to Play
+
+- Arrow Keys to steer.
+- Eat food on ground to grow and score.
+- Running into a **wall** or your **own body** will end the run.
+- After a crash, press anything to play again.
+
+## First Time Setup
+
+Before running the project, install the required tools on your computer.
+
+### Mac (Terminal)
+
+ 1. Run xcode-select --install if git --version offers to install Apple's Command Line Tools. It is about 2 GB and takes about five minutes. If no window appears, click the installer icon in the Dock.
+ 2. Install uv with the command on [uv's install page](https://docs.astral.sh/uv/getting-started/installation/).
+ 3. **Open a new Terminal window**, so your shell finds uv.
+
+### Windows (PowerShell)
+ 1. winget install Git.Git Microsoft.VCRedist.2015+.x64. The second package is the Visual C++ runtime, which Blender's Python package needs.
+ 2. Install uv with the PowerShell command on [uv's install page](https://docs.astral.sh/uv/getting-started/installation/).
+ 3. **Close the terminal and open a new one.** git and uv are not found in the terminal that installed them.
+
+**Then, on any computer:** check that git --version, deno --version, and uv --version all print a version.
+
+## How to Run it 
+
+You need Deno and uv installed.
+In this folder, do the following:
 | You want to                          | Run                  | What happens                                                                                                               |
 | ------------------------------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Get the tools                        | `deno task setup`    | Downloads pinned Godot 4.7.2 and only its web export template into `.tools/`                                               |
@@ -18,6 +48,20 @@ collisions are yours to add, in `core/session.gd`.
 | Check that `core/` stays engine-free | `deno task boundary` | Fails if a `core/` script extends a node or uses input, the scene tree, or the screen                                      |
 | See the web build                    | `deno task preview`  | Serves `dist/` locally                                                                                                     |
 
+## Adding a new Tile Kind
+
+1. Add a row to `Board.TILES` in `core/board.gd`. Decide on whether or not it is solid.
+2. Assign an unused character to new tile in Level.LEGEND in `core/level.gd`.
+3. Add a mesh builder under matching tile name in TILES in `tools/build_art.py`.
+4. Place the new character in a level layout to test in `levels/*.txt`.
+5. Within terminal, run `deno task art` to rebuild the art.
+6. Within the same terminal, now run `deno task test` and `deno task ci`.
+
+
+---
+
+## Initiation 
+
 Once, before your first push: in your repository's **Settings > Pages**, set
 **Source** to **GitHub Actions** (a repository made from a template does not
 inherit this). Then every push to `main` runs `.github/workflows/deploy.yml`:
@@ -25,10 +69,6 @@ the same `deno task ci` on GitHub, and a deploy of `dist/` to Pages. The
 optional review bot (`.github/workflows/review-bot.yml`, guided by
 `REVIEWBOT.md`) comments on each push once you set it up; until then it shows a
 red X that says nothing about your code.
-
-## Releasing
-
-TODO BY xzheng58@ucsc.edu
 
 ## Editor
 
