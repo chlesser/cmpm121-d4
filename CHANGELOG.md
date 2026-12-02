@@ -14,7 +14,17 @@ it.
 
 ## Unreleased
 
-Nothing here yet.
+### Added
+
+- Added text-based files to support multiple playable maps.
+- Added three different levels: base, cross, and walls.
+- Added randomized level selection when starting a new session.
+
+### Fixed
+
+- Fixed level file reading and parsing
+- Fixed level_test to properly test level loading and parsing.
+- Fixed stage rebuilding on death so newly selected maps display correctly.
 
 ## 0.1.0 - 2026-12-01
 
