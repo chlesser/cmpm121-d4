@@ -1,0 +1,134 @@
+name: Publish a Release to itch.io and Github Pages (With Version Tag)
+
+# Push a version tag to publish the web build to itch.io with butler, alongside github pages and a release:
+#
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# The tag publishes itch, pages, and a release. Without the itch settings, only the itch steps skip.
+
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "release"
+  cancel-in-progress: false
+
+env:
+  BUTLER_VERSION: "15.32.0"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Check itch.io settings
+      id: itch
+      env:
+        BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+      run: |
+        if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_TARGET" ]; then
+            echo "::notice title=itch.io release skipped::Set the BUTLER_API_KEY secret and the ITCH_TARGET variable (e.g. charlesbutforschool/cmpm121-d4:html5) to publish tags to itch.io."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+        else
+            echo "Publishing ${GITHUB_REF_NAME} to ${ITCH_TARGET}"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+        fi
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Checks changelog.md
+      if: github.ref_type == 'tag'
+      run: |
+        version="${GITHUB_REF_NAME#v}"
+        grep -Eq "^## ${version//./[.]}( |$)" CHANGELOG.md || {
+          echo "::error title=No changelog entry::CHANGELOG.md has no '## ${version}' section for tag ${GITHUB_REF_NAME}."
+          exit 1
+        }
+        echo "VERSION=$version" >> "$GITHUB_ENV"
+    - name: Setup Deno
+      uses: denoland/setup-deno@v2.0.5
+      with:
+        deno-version: v2.9.7
+    - name: Setup uv (for gdtoolkit lint and format)
+      uses: astral-sh/setup-uv@v10.3.3
+      with:
+        enable-cache: false
+    - name: Cache Godot in .tools/
+      uses: actions/cache@v6
+      with:
+        path: .tools
+        key: godot-${{ runner.os }}-${{ hashFiles('scripts/godot.ts') }}
+    - name: Download pinned Godot and its web template
+      run: deno task setup
+    - name: Run CI checks and export the web build
+      run: deno task ci
+    - name: Extract release notes
+      if: github.ref_type == 'tag'
+      run: |
+        version="${GITHUB_REF_NAME#v}"
+        pattern="^## ${version//./[.]}( |\$)"
+        awk -v pat="$pattern" '
+          $0 ~ pat { found=1; next }
+          /^## /   { found=0 }
+          found
+        ' CHANGELOG.md > release-notes.md
+    - name: Install butler
+      run: |
+        curl -fsSL -o butler.zip "https://broth.itch.zone/butler/linux-amd64/${BUTLER_VERSION}/archive/default"
+        unzip -q butler.zip -d butler
+        chmod +x butler/butler
+        butler/butler -V
+    - name: Push dist/ to itch.io
+      if: steps.itch.outputs.ready == 'true'
+      env:
+        BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+      run: |
+        version="${GITHUB_REF_NAME#v}"
+        [ "${GITHUB_REF_TYPE}" = "tag" ] || version="${GITHUB_SHA::7}"
+        butler/butler push dist "$ITCH_TARGET" --userversion "$version"
+    - name: Zip the build
+      if: github.ref_type == 'tag'
+      run: |
+        version="${GITHUB_REF_NAME#v}"
+        cd dist
+        zip -r "../cmpm121-d4-${version}-web.zip" . -x .gdignore -x "./.gdignore"
+    - name: Create Release for Deployment
+      if: github.ref_type == 'tag'
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        gh release create "${GITHUB_REF_NAME}" \
+          --title "${GITHUB_REF_NAME}" \
+          --notes-file release-notes.md \
+          cmpm121-d4-${GITHUB_REF_NAME#v}-web.zip
+    - name: Setup Pages
+      if: github.ref_type == 'tag'
+      uses: actions/configure-pages@v6
+    - name: Upload web build
+      if: github.ref_type == 'tag'
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: ./dist
+  pages:
+    if: github.ref_type == 'tag'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    needs: release
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
