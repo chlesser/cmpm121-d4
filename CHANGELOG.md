@@ -13,10 +13,9 @@ Nothing here yet.
 ## 0.1.0 - 2026-12-01
 
 ### Added
-- Food now appears around the arena, and a new piece shows up after you eat one, so there is always something to chase.
+- Food now appears around the arena, and a new piece shows up after you eat one.
 - Biting food makes your dragon grow longer and raises your score.
 - Getting hurt is now possible, and when it goes too far you reach a game-over state instead of playing forever.
-- Your dragon's tail follows the head with careful timing, so it trails and sways naturally as you turn.
 
 ### Changed
-- The dragon has been rebuilt from scratch as a lion-dance style dragon, with a more festive, flowing body.
+- The dragon has been changed to be chinese. It is not apparent whether this is a chinese dragon or not.
