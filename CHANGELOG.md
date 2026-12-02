@@ -14,6 +14,8 @@ it.
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-02
+
 ### Added
 
 - Added text-based files to support multiple playable maps.
