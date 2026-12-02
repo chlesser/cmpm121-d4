@@ -42,7 +42,7 @@ static func from_text(contents: String) -> Level:
 			var symbol := row[x]
 			var cell := Vector2i(x, y)
 			if not LEGEND.has(symbol):
-				level.erros.append(
+				level.errors.append(
 					"Unknown tile '%s' at row %d, column %d" % [symbol, y + 1, x + 1]
 				)
 				continue

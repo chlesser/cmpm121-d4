@@ -10,6 +10,11 @@ New work goes under `## Unreleased` as it lands. When you cut a release, rename 
 
 Nothing here yet.
 
+## 0.1.1 - 2026-12-01
+
+### Added
+- Pipeline for publishing to itch, GIthub, and next releases
+
 ## 0.1.0 - 2026-12-01
 
 ### Added
