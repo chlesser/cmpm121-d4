@@ -18,9 +18,9 @@ var score := 0  # how much food has been eaten
 var _rng := RandomNumberGenerator.new()
 
 
-func _init(grid_size: Vector2i, rng_seed: int = RNG_SEED) -> void:
-	board = Board.bordered(grid_size)
-	dragon = Dragon.new(grid_size)
+func _init(grid_size: Vector2i, rng_seed: int = RNG_SEED, custom_board: Board = null) -> void:
+	board = custom_board if custom_board != null else Board.bordered(grid_size)
+	dragon = Dragon.new(board.size)
 	_rng.seed = rng_seed
 	_place_food()
 
