@@ -23,6 +23,11 @@ var _clock := 0.0
 
 
 func _ready() -> void:
+	var level := Level.load_file("res://levels/base.txt")
+	if not level.errors.is_empty():
+		print("Level loading failed: ", level.errors)
+		return
+	var board: Board = level.board
 	meshes = Stage.load_kit()
 	_build_stage()
 	food_mesh.mesh = meshes["food"]
