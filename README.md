@@ -25,6 +25,9 @@ deploy of `dist/` to Pages. The optional review bot
 (`.github/workflows/review-bot.yml`, guided by `REVIEWBOT.md`) comments on each push
 once you set it up; until then it shows a red X that says nothing about your code.
 
+## Releasing
+TODO BY xzheng58@ucsc.edu
+
 ## Editor
 
 Open this folder in VS Code and accept the recommended extensions
