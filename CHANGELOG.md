@@ -14,6 +14,9 @@ it.
 
 ## Unreleased
 
+### Changed
+- Made the score text much bigger to accomodate hard-of-seeing players.
+
 ## 0.1.2 - 2026-12-02
 
 ### Added
