@@ -57,6 +57,14 @@ In this folder, do the following:
 5. Within terminal, run `deno task art` to rebuild the art.
 6. Within the same terminal, now run `deno task test` and `deno task ci`.
 
+## Releasing
+In order to release a new version to itch and github pages, perform the following steps:
+1. In changelog.md, add a new entry for ## vX.Y.Z - YYYY-MM-DD. Include additions, changes, removals for features.
+2. In the command line, run `git tag vX.Y.Z`
+3. In the command line, run `git push origin vX.Y.Z`
+4. On github, ensure the version properly pushed.
+
+Note that if the secret key for itch and github are not properly setup in github yet, the proccess will either skip itch or fail entirely. Additionally, if a corresponding version does not exist in the changelog, the process will also fail.
 
 ---
 

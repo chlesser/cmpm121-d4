@@ -5,6 +5,7 @@ name: Publish a Release to itch.io and Github Pages (With Version Tag)
 #   git tag v1.0.0 && git push origin v1.0.0
 #
 # The tag publishes itch, pages, and a release. Without the itch settings, only the itch steps skip.
+# The tag requires the changelog to have a section for the version, e.g. "## 1.0.0" in CHANGELOG.md.
 
 on:
   push:

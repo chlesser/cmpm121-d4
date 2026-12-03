@@ -14,8 +14,12 @@ it.
 
 ## Unreleased
 
+## 0.1.3 - 2026-12-02
+
 ### Changed
 - Made the score text much bigger to accomodate hard-of-seeing players.
+- Updated design.md to better reflect changes.
+- Updated readme.md to include pipeline commands.
 
 ## 0.1.2 - 2026-12-02
 
