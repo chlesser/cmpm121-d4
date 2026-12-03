@@ -47,6 +47,8 @@ func _ready() -> void:
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_pressed() or event.is_echo():
+		return  # only a fresh press counts: not a release, key repeat, or mouse move
 	match session.state:
 		Session.State.PLAYING:
 			for action in DIRECTIONS:
