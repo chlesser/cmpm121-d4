@@ -33,8 +33,9 @@ func _ready() -> void:
 	add_child(score_label)
 
 	score_label.position = Vector2(16, 16)
+	score_label.add_theme_font_size_override("font_size", 64)
 	big_score_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	big_score_label.add_theme_font_size_override("font_size", 32)
+	big_score_label.add_theme_font_size_override("font_size", 64)
 	big_score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	big_score_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	big_score_label.visible = false
