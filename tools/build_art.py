@@ -99,7 +99,7 @@ def make_materials():
         "e": pbr_material("Eye", "#ffb22e", emission="#ffa21a", strength=4.0),
         "o": pbr_material("Ember", "#ff6a1a", emission="#ff4a08", strength=3.0),
         "s": pbr_material("Stone", "#9e9883", roughness=0.85),
-        "t": pbr_material("Moss", "#6f8558", roughness=0.9),
+        "t": pbr_material("Moss", "#bbd0cd", roughness=0.9),
         "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
     })
 
