@@ -14,6 +14,14 @@ it.
 
 ## Unreleased
 
+## 0.1.4 - 2026-12-04
+
+### Added
+- Handling for repeat or held button presses.
+
+### Changed
+- Swapped moss out for snow.
+
 ## 0.1.3 - 2026-12-02
 
 ### Changed
